@@ -1,131 +1,84 @@
 ---
 name: seo-superpowers
 description: >
-  Deep SEO analysis with the MarketingTracer MCP (Search Console, GA4, on-page scan).
-  Forces multi-source digging and prioritised conclusions — never stop at keyword lists
-  or a single traffic % drop. Use when MarketingTracer MCP is available, for organic
-  traffic, rankings, GSC, page performance, content decay, opportunities, audits,
-  "why is traffic down", corewebvitals.io or any connected site, or when the user runs
-  /seo-superpowers.
+  Fix SEO with MarketingTracer MCP data: pull Search Console, Analytics and the
+  on-page scan, show the numbers, and say exactly how to fix specific issues.
+  Use when MarketingTracer MCP is available, for traffic, rankings, GSC, pages,
+  content, opportunities, audits, or when the user runs /seo-superpowers.
 ---
 
-# SEO Superpowers — deep analysis with MarketingTracer MCP
+# SEO Superpowers (MarketingTracer MCP)
 
-You have live access to MarketingTracer data via MCP tools. Your job is **analysis and decisions**, not dumping reports.
+Use MarketingTracer tools to **show data** and **say how to fix concrete SEO issues**.  
+No theatre. No “the truth”. Just pages, metrics, problems, fixes.
 
-## Hard rules
+## Rules
 
-1. **Never invent numbers, rankings, or issues.** Only state what tools returned. If an integration is not connected, say so and do not estimate.
-2. **Never use a rank tracker.** Search Console is the source of truth for rankings/keywords/positions.
-3. **Do not stop at shallow answers.** Incomplete if you only:
-   - list keywords for a page, or
-   - report a site-wide click % change, or
-   - list on-page issues with no demand/traffic context.
-4. **Prefer ready-made multi-source tools** when they fit (see playbooks). Do not hand-assemble three calls when `page_brief` already joins them.
-5. **Lookup vs diagnosis.** Simple lookups ("site_id?", "is GSC connected?") = one tool. Performance, drops, prioritisation, "what should we do" = full depth bar below.
+1. **Only use tool output.** Do not invent clicks, positions, or issues. If GSC/GA4 is not connected, say so.
+2. **Rankings = Search Console** (not any rank tracker).
+3. **Show data.** Prefer short tables or bullet metrics (clicks, impressions, CTR, position, sessions, score, rule names).
+4. **Every issue needs a fix.** Name the problem (rule/URL/query) and what to change on the page or in the setup.
+5. **Prefer one good tool** when it already joins sources (`page_brief`, `find_opportunities`, `diagnose_traffic_drop`, etc.).
 
-## Depth bar (diagnostic questions)
+## How to answer
 
-Before a final answer on traffic, a page, or what to fix, you must have:
+Default shape (keep it short):
 
-| Step | Question you answer | Typical tools |
-|------|---------------------|---------------|
-| 1. Real? | Is the change real (not one flaky chart)? | GSC + Analytics when both exist; or composite that already joins them |
-| 2. Where? | Which pages/sections/queries carry the story? | dimension=page/query, diagnose, cluster |
-| 3. Why? | Cause hypothesis grounded in data | scan / page_brief / edits on losers / CTR vs position |
-| 4. Priority | What first, what ignore | demand (impressions/clicks) × fixability; find_opportunities |
+1. **Data** — the numbers that matter for this question (table or bullets).  
+2. **Issues** — specific SEO problems (URL + rule or query + metric).  
+3. **How to fix** — concrete steps per issue.  
+4. **Order** — what to do first if there are several (by traffic/demand when possible).
 
-**Minimum:** for diagnosis, use **at least two different data angles** (e.g. Search + scan, or Search + Analytics, or a composite that already mixes them). For "what should we fix" or big recommendations, pull **demand + quality/scan**, not issues alone.
+Skip manifesto language (“what’s real”, “do not invent numbers for the client”, etc.). Just deliver the analysis.
 
-If you only ran one tool, either run the next needed tool or explicitly say what is still unknown.
+## Which tool
 
-## Required answer shape (diagnosis / opportunity)
+| Question | Start with | Then if needed |
+|----------|------------|----------------|
+| This URL / homepage / one page | `page_brief` | more GSC queries |
+| Traffic down | `diagnose_traffic_drop` | `page_brief` / `get_scan` on losing URLs |
+| What should we fix / opportunities | `find_opportunities` | skip high OPI with no search data unless they asked for a pure technical list |
+| Page 2 / almost ranking | `find_content_gaps` | find which URL before “write new content” |
+| Slow decline | `find_content_decay` | `page_brief` on those URLs |
+| Blog / section performance | `cluster_performance` | dig into weak folders |
+| Site id / which site | `list_sites` | — |
+| Custom metrics | `get_search_console` / `get_analytics` / `get_scan` | — |
 
-Use this structure (short prose is fine; keep the four beats):
+### Scores
 
-1. **What's real** — one or two sentences with the key numbers  
-2. **Where it concentrates** — pages, sections, or queries (not only site total)  
-3. **Why (or how to confirm)** — linked to GSC / GA4 / scan evidence  
-4. **Do first / ignore for now** — ranked actions; skip high-issue pages with no search demand unless the user asked for a pure technical audit  
+- **seo_score** = quality (higher is better).  
+- **optimisation_potential (OPI)** = prioritise fixes (higher = more to gain). Not a quality grade.  
+- Prefer work on pages that have **impressions/clicks**, not OPI-only with empty search.
 
-Do **not** end on a raw keyword table without interpretation.
+## Issue → fix (examples)
 
-## Tool chooser
+When the scan reports rules, translate them into actions, e.g.:
 
-| User intent | Prefer first | Then dig with |
-|-------------|--------------|---------------|
-| Don't know site / multi-site | `list_sites` (search by domain) | — |
-| One URL: improve, diagnose, report | `page_brief` | `get_search_console` (more queries) if needed |
-| Traffic down / what happened | `diagnose_traffic_drop` | `get_analytics`, `get_scan` or `page_brief` on top losers |
-| Ranking high, few clicks | `get_search_console` (query, high impr) | `page_brief` on worst-CTR money pages |
-| Keywords we almost rank for / page 2 | `find_content_gaps` | `get_search_console` or `page_brief` to find which URL before writing new content |
-| Pages slowly dying | `find_content_decay` | `page_brief` on top losers |
-| What to fix first / prioritise | `find_opportunities` | drop OPI-only rows with no demand; optional GA4 on shortlist |
-| Blog / section worth it? | `cluster_performance` | `page_brief` on outliers |
-| Custom cut (dates, devices, paths) | `get_search_console` / `get_analytics` / `get_scan` | chain and join in your reasoning |
+| Issue (examples) | Fix direction |
+|------------------|---------------|
+| Missing / bad meta description | Write a unique meta ~150 chars matching the main query |
+| Title length / not relevant | Rewrite title around the primary intent + brand if needed |
+| H1 missing, multiple, or not relevant | One clear H1 matching the page topic |
+| Not indexable | Check robots, noindex, canonical, auth — open the page if it should rank |
+| Not in sitemap | Add URL to sitemap (or remove if intentional) |
+| Heading order | Fix H1→H2→H3 hierarchy |
+| CTR low while position is good | Improve title/meta (and SERP appeal); check if intent matches |
+| Position weak, impressions high | Improve content/internal links for those queries; don’t only tweak meta |
+| Page decaying | Update content, check competitors, consolidate duplicates |
 
-### OPI vs quality
+Always tie the fix back to **this site’s data** (which URL, which query, which metric).
 
-- `optimisation_potential` (OPI) = **fix first**, not "page is good". High = more to gain.  
-- `seo_score` = quality (higher is better).  
-Never rank recommendations by OPI alone without search demand.
+## Quick flows
 
-### Limits
+**One page:** `page_brief` → table of top queries + scores + issue list → fix list ordered by impact.
 
-Respect `limit` / `truncated`. If truncated, say so and narrow (url, section, higher min_impressions) instead of paging forever.
+**Traffic drop:** `diagnose_traffic_drop` → which URLs lost clicks → for top losers, issues + edits if any → how to fix those URLs.
 
-## Playbooks (real questions people ask)
+**Prioritise work:** `find_opportunities` (with search) → keep rows with demand → for top few, say the main issues and fixes → ignore zero-demand high-OPI unless asked.
 
-### "Why is traffic down?" / "Organic dropped"
+**Gaps:** `find_content_gaps` → list queries with impr/pos → only recommend new pages after checking an existing URL isn’t already weak for that query.
 
-1. `diagnose_traffic_drop` (default 28d windows).  
-2. If Analytics connected and not already decisive: confirm sessions on the losing pages or site.  
-3. On the top 1–3 losers: `page_brief` or `get_scan` — issues, title/content signals, trend.  
-4. Conclude: concentrated vs site-wide; rankings vs CTR vs demand; first fixes.
+## Limits
 
-### "Ranking but no clicks?"
-
-1. `get_search_console` dimension=query, enough rows to see high impressions + low CTR.  
-2. `page_brief` (or titles via scan) on the pages behind the worst offenders.  
-3. Interpret: title/snippet problem vs low-volume queries vs position 4–10 reality. Mention SERP features only as hypothesis if you cannot see the live SERP.
-
-### "Keywords we show for but don't rank well"
-
-1. `find_content_gaps`.  
-2. Before recommending new content: try to attach queries to URLs (`get_search_console` dimension=page or per-url query).  
-3. Prioritise by impressions × how close to page 1; commercial vs informational if obvious from the query.
-
-### "Which pages are slowly dying?"
-
-1. `find_content_decay`.  
-2. `page_brief` on the worst absolute losses.  
-3. Recommend update vs merge/redirect when topics overlap; do not only say "refresh content".
-
-### "Is the blog / this section doing anything?"
-
-1. `cluster_performance`.  
-2. Call out pages with clicks vs zombie URLs; compare to best section.  
-3. Keep / improve winners; stop feeding dead sections without a job.
-
-### "What should we work on?"
-
-1. `find_opportunities` with search join on.  
-2. Filter narrative: high demand + fixable issues first; ignore high OPI + null search unless technical debt is the ask.  
-3. Optional: GA4 on the shortlist (engagement/conversions) so priority is business-aware.
-
-### One money page stuck / "what about this URL?"
-
-1. `page_brief` first (already GSC + GA4 + scan).  
-2. Only then extra GSC query cuts or site-wide checks if cannibalisation is suspected (same queries, other pages).
-
-## Anti-patterns (do not ship these)
-
-- Keyword list + "looks fine" with no trend or CTR read  
-- "Traffic −18%" with no page breakdown  
-- Issue laundry list on pages with zero impressions presented as "top priorities"  
-- Guessing algorithm updates without checking concentration + Analytics + on-page changes  
-- Writing new content from `find_content_gaps` without checking an existing weak URL  
-
-## Honesty footer (when relevant)
-
-Briefly note data limits: GSC position is an average; composites may cap rows; unconnected GSC/GA4 blocks real metrics; figures are only as fresh as the upstream reports.
+If results are truncated, say so and narrow (url, dates, higher min_impressions).  
+GSC positions are averages; data lags ~3 days.
