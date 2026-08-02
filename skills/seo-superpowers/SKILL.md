@@ -66,6 +66,7 @@ When the scan reports rules, translate them into actions, e.g.:
 | CTR low while position is good | Improve title/meta (and SERP appeal); check if intent matches |
 | Position weak, impressions high | Improve content/internal links for those queries; don’t only tweak meta |
 | Page decaying | Update content, check competitors, consolidate duplicates |
+| Same query, 2+ URLs (cannibalization) | Pick one primary URL; retarget secondary (title/H1/links); no auto-301 for locales |
 
 Always tie the fix back to **this site’s data** (which URL, which query, which metric).
 
@@ -79,7 +80,16 @@ Always tie the fix back to **this site’s data** (which URL, which query, which
 
 **Gaps:** `find_content_gaps` → list queries with impr/pos → only recommend new pages after checking an existing URL isn’t already weak for that query.
 
-**Cannibalization:** `find_cannibalization` → table of query + competing URLs (clicks/impr/pos) → for top queries, decide consolidate vs keep variants (locale/params often look like cannibalization; do not auto-301).
+**Cannibalization:** `find_cannibalization` (needs GSC) → for each high-impr query, list competing URLs with clicks/impr/pos → **classify** before recommending merges:
+
+1. **Locale / hreflang** (`/nl/…`, `/de/…`) — keep; fix hreflang if wrong, do not 301 into EN.
+2. **Head-term scatter** (one hub gets most impr, tiny leftovers) — usually OK; tighten secondary titles only.
+3. **Real overlap** — two+ same-language URLs each with meaningful share (roughly ≥15% of query impr or ≥80 impr on the #2 URL) and similar intent → pick a primary, differentiate secondary, internal-link primary.
+4. **Params / hash fragments** — treat as the parent URL; fix crawl/index noise, not content strategy.
+
+Prioritise real-overlap queries with **high impressions and low CTR/clicks**. Say if results are truncated (`queries_found` > `returned` or row cap).
+
+If `find_cannibalization` is missing from the MCP client but the host has 11 tools, reconnect/reload MCP; do not invent query→page pairs from separate query and page reports.
 
 ## Limits
 
