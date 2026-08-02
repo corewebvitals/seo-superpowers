@@ -1,0 +1,22 @@
+{
+  "name": "seo-superpowers",
+  "owner": {
+    "name": "corewebvitals",
+    "url": "https://github.com/corewebvitals"
+  },
+  "metadata": {
+    "description": "SEO Superpowers — deep analysis skill for the MarketingTracer MCP",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "seo-superpowers",
+      "description": "Deep SEO analysis with MarketingTracer MCP: multi-source digging (Search Console, Analytics, on-page scan) and prioritised conclusions — not keyword dumps.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/seo-superpowers"
+      ]
+    }
+  ]
+}

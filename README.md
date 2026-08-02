@@ -1,65 +1,44 @@
 # SEO Superpowers
 
-A skill for Claude Code, Grok, and similar agents that use the **[MarketingTracer](https://app.marketingtracer.com) MCP**.
+Deep SEO analysis skill for the **[MarketingTracer](https://app.marketingtracer.com) MCP**.
 
-It stops shallow SEO answers (keyword dumps, a single traffic %) and forces multi-source analysis: Search Console + Analytics + on-page scan → **what’s real, where, why, what to fix first**.
+It stops shallow answers (keyword dumps, a single traffic %) and forces multi-source analysis: Search Console + Analytics + on-page scan → **what’s real, where, why, what to fix first**.
 
-**Skill name:** `seo-superpowers`  
-**Slash command:** `/seo-superpowers`  
-**Requires:** [MarketingTracer MCP](https://app.marketingtracer.com/mcp) connected with a Personal API Key.
+**Requires:** [MarketingTracer MCP](https://app.marketingtracer.com/mcp) connected (Personal API Key).
 
 ---
 
-## Install
+## Install (Claude Code)
 
-### Claude Code (this project)
+In Claude Code, run:
 
-```bash
-mkdir -p .claude/skills/seo-superpowers
-curl -fsSL https://raw.githubusercontent.com/corewebvitals/seo-superpowers/main/SKILL.md \
-  -o .claude/skills/seo-superpowers/SKILL.md
+```text
+/plugin marketplace add corewebvitals/seo-superpowers
 ```
 
-### Claude Code (all projects)
+Then install the plugin from that marketplace:
 
-```bash
-mkdir -p ~/.claude/skills/seo-superpowers
-curl -fsSL https://raw.githubusercontent.com/corewebvitals/seo-superpowers/main/SKILL.md \
-  -o ~/.claude/skills/seo-superpowers/SKILL.md
+```text
+/plugin install seo-superpowers@seo-superpowers
 ```
 
-### Grok (all projects)
+Reload plugins if needed:
 
-```bash
-mkdir -p ~/.grok/skills/seo-superpowers
-curl -fsSL https://raw.githubusercontent.com/corewebvitals/seo-superpowers/main/SKILL.md \
-  -o ~/.grok/skills/seo-superpowers/SKILL.md
+```text
+/reload-plugins
 ```
 
-### Grok (this project)
+You can also use the plugin UI: **Browse and install plugins** → marketplace **seo-superpowers** → install **seo-superpowers**.
 
-```bash
-mkdir -p .grok/skills/seo-superpowers
-curl -fsSL https://raw.githubusercontent.com/corewebvitals/seo-superpowers/main/SKILL.md \
-  -o .grok/skills/seo-superpowers/SKILL.md
-```
-
-### Clone
-
-```bash
-git clone https://github.com/corewebvitals/seo-superpowers.git
-# then copy SKILL.md into your client’s skills folder as above
-```
-
-Reload or restart the assistant after installing.
+Optional slash command once loaded: `/seo-superpowers`
 
 ---
 
-## Before you use it
+## After install
 
-1. Connect the MarketingTracer MCP (in-app **Settings → MCP Server**, or your client’s MCP config).
-2. Install this skill.
-3. Ask a real question, e.g. *Why is organic traffic down?* or *How do I improve the homepage?*
+1. Connect the MarketingTracer MCP first (in-app **Settings → MCP Server**, or your client MCP config).
+2. Install this skill via the marketplace commands above.
+3. Ask a real question, e.g. *Why is organic traffic down?* or *Highest-ROI work this sprint?*
 
 The agent should call several tools and finish with priorities — not only a keyword list.
 
@@ -78,6 +57,15 @@ Uses MarketingTracer tools such as `page_brief`, `diagnose_traffic_drop`, `find_
 
 ---
 
+## Repo layout
+
+```
+.claude-plugin/marketplace.json   # Claude Code marketplace manifest
+skills/seo-superpowers/SKILL.md   # The skill
+```
+
+---
+
 ## License
 
-MIT — use freely with MarketingTracer MCP.
+MIT
