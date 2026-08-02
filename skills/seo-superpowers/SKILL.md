@@ -39,6 +39,7 @@ Skip manifesto language (“what’s real”, “do not invent numbers for the c
 | Traffic down | `diagnose_traffic_drop` | `page_brief` / `get_scan` on losing URLs |
 | What should we fix / opportunities | `find_opportunities` | skip high OPI with no search data unless they asked for a pure technical list |
 | Page 2 / almost ranking | `find_content_gaps` | find which URL before “write new content” |
+| Pages competing for same query | `find_cannibalization` | check intent before merge/301 |
 | Slow decline | `find_content_decay` | `page_brief` on those URLs |
 | Blog / section performance | `cluster_performance` | dig into weak folders |
 | Site id / which site | `list_sites` | — |

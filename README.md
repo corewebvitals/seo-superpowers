@@ -38,7 +38,7 @@ You should get **data + concrete fixes**, not generic SEO advice.
 
 ## What it uses
 
-`page_brief`, `diagnose_traffic_drop`, `find_opportunities`, `find_content_decay`, `find_content_gaps`, `cluster_performance`, `get_search_console`, `get_analytics`, `get_scan`, `list_sites`.
+`page_brief`, `diagnose_traffic_drop`, `find_opportunities`, `find_content_decay`, `find_content_gaps`, `find_cannibalization`, `cluster_performance`, `get_search_console`, `get_analytics`, `get_scan`, `list_sites`.
 
 ---
 
