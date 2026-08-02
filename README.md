@@ -34,6 +34,16 @@ Optional: `/seo-superpowers`
 
 You should get **data + concrete fixes**, not generic SEO advice.
 
+### Example questions
+
+| You ask | Skill tends to use |
+|---------|-------------------|
+| How do I improve the homepage? | `page_brief` |
+| Why did organic traffic drop? | `diagnose_traffic_drop` |
+| What should we fix first? | `find_opportunities` |
+| Are our pages competing for the same keywords? | `find_cannibalization` |
+| Which queries do we almost rank for? | `find_content_gaps` |
+
 ---
 
 ## What it uses

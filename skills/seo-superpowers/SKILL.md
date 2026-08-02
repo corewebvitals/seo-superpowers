@@ -79,6 +79,8 @@ Always tie the fix back to **this site’s data** (which URL, which query, which
 
 **Gaps:** `find_content_gaps` → list queries with impr/pos → only recommend new pages after checking an existing URL isn’t already weak for that query.
 
+**Cannibalization:** `find_cannibalization` → table of query + competing URLs (clicks/impr/pos) → for top queries, decide consolidate vs keep variants (locale/params often look like cannibalization; do not auto-301).
+
 ## Limits
 
 If results are truncated, say so and narrow (url, dates, higher min_impressions).  
