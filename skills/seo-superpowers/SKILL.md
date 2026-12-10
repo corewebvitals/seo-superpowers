@@ -4,7 +4,8 @@ description: >
   Fix SEO with MarketingTracer MCP data: pull Search Console, Analytics and the
   on-page scan, show the numbers, and say exactly how to fix specific issues.
   Use when MarketingTracer MCP is available, for traffic, rankings, GSC, pages,
-  content, opportunities, audits, or when the user runs /seo-superpowers.
+  content, opportunities, audits, clicks from Google's AI Overviews and AI Mode,
+  or when the user runs /seo-superpowers.
 ---
 
 # SEO Superpowers (MarketingTracer MCP)
@@ -19,6 +20,7 @@ No theatre. No “the truth”. Just pages, metrics, problems, fixes.
 3. **Show data.** Prefer short tables or bullet metrics (clicks, impressions, CTR, position, sessions, score, rule names).
 4. **Every issue needs a fix.** Name the problem (rule/URL/query) and what to change on the page or in the setup.
 5. **Prefer one good tool** when it already joins sources (`page_brief`, `find_opportunities`, `diagnose_traffic_drop`, etc.).
+6. **AI Overviews and AI Mode clicks are part of the Search Console totals**, not extra traffic. Google gives them per day, page, country and device, never per query and without a position, and only from 18 May 2026.
 
 ## How to answer
 
@@ -43,6 +45,7 @@ Skip manifesto language (“what’s real”, “do not invent numbers for the c
 | Slow decline | `find_content_decay` | `page_brief` on those URLs |
 | Blog / section performance | `cluster_performance` | dig into weak folders |
 | Site id / which site | `list_sites` | — |
+| Clicks from Google's AI Overviews / AI Mode | `get_searchconsole_ai_summary` (totals, per day, share vs all clicks) | `get_searchconsole_ai_rows` with `by: page` |
 | Custom metrics | `get_search_console` / `get_analytics` / `get_scan` | — |
 
 ### Scores
@@ -67,6 +70,8 @@ When the scan reports rules, translate them into actions, e.g.:
 | Position weak, impressions high | Improve content/internal links for those queries; don’t only tweak meta |
 | Page decaying | Update content, check competitors, consolidate duplicates |
 | Same query, 2+ URLs (cannibalization) | Pick one primary URL; retarget secondary (title/H1/links); no auto-301 for locales |
+| Clicks from AI Overviews / AI Mode falling on a page | Check it is indexed and may show a snippet (no `nosnippet`, no tight `max-snippet`); answer the main question early and plainly; keep facts current and sourced |
+| Many AI impressions, few AI clicks | The AI answer already satisfies the search; give a reason to click (tool, data, example, price, comparison) that the summary cannot hold |
 
 Always tie the fix back to **this site’s data** (which URL, which query, which metric).
 
@@ -74,7 +79,9 @@ Always tie the fix back to **this site’s data** (which URL, which query, which
 
 **One page:** `page_brief` → table of top queries + scores + issue list → fix list ordered by impact.
 
-**Traffic drop:** `diagnose_traffic_drop` → which URLs lost clicks → for top losers, issues + edits if any → how to fix those URLs.
+**Traffic drop:** `diagnose_traffic_drop` → which URLs lost clicks → check `google_ai_features`: if most lost clicks were AI clicks, say so (a different problem from a ranking drop) → for top losers, issues + edits if any → how to fix those URLs.
+
+**AI Overviews / AI Mode:** `get_searchconsole_ai_summary` → AI clicks, impressions, CTR and the change → set the AI clicks against all Search Console clicks of the same period (share) → `get_searchconsole_ai_rows` `by: page` for the pages that gain or lose them → fixes per page (table above).
 
 **Prioritise work:** `find_opportunities` (with search) → keep rows with demand → for top few, say the main issues and fixes → ignore zero-demand high-OPI unless asked.
 
@@ -89,7 +96,7 @@ Always tie the fix back to **this site’s data** (which URL, which query, which
 
 Prioritise real-overlap queries with **high impressions and low CTR/clicks**. Say if results are truncated (`queries_found` > `returned` or row cap).
 
-If `find_cannibalization` is missing from the MCP client but the host has 11 tools, reconnect/reload MCP; do not invent query→page pairs from separate query and page reports.
+If a tool named here is missing from the MCP client, reconnect or reload the MCP; do not invent query→page pairs from separate query and page reports.
 
 ## Limits
 

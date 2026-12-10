@@ -43,12 +43,13 @@ You should get **data + concrete fixes**, not generic SEO advice.
 | What should we fix first? | `find_opportunities` |
 | Are our pages competing for the same keywords? | `find_cannibalization` |
 | Which queries do we almost rank for? | `find_content_gaps` |
+| How many clicks do we get from Google's AI Overviews? | `get_searchconsole_ai_summary`, `get_searchconsole_ai_rows` |
 
 ---
 
 ## What it uses
 
-`page_brief`, `diagnose_traffic_drop`, `find_opportunities`, `find_content_decay`, `find_content_gaps`, `find_cannibalization`, `cluster_performance`, `get_search_console`, `get_analytics`, `get_scan`, `list_sites`.
+`page_brief`, `diagnose_traffic_drop`, `find_opportunities`, `find_content_decay`, `find_content_gaps`, `find_cannibalization`, `cluster_performance`, `get_search_console`, `get_searchconsole_ai_summary`, `get_searchconsole_ai_rows`, `get_analytics`, `get_scan`, `list_sites`.
 
 ---
 
